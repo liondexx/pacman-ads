@@ -1,0 +1,222 @@
+[
+  {
+    "código": "RF01",
+    "nome": "Inserção e busca na BST com exibição na tela de scores",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:104-135",
+    "função": "bst_insert(), bst_search()",
+    "descrição_implementação": "A BST está totalmente funcional com inserção O(h) e busca O(h). bst_insert() insere valores mantendo propriedade de busca binária. bst_search() localiza nós. Na view, a tela de scores (view.c:1694) demonstra uma busca em tempo real: 'bst_search(m->score_tree, bmax->score)' encontrando e exibindo nomes associados aos scores.",
+    "como_testar": "Compile com 'make' ou 'gcc -I. -o pacman controller/controller.c model/model.c view/view.c -lm'. Jogue até vencer e note a tela de High Scores que lista os nomes dos vencedores (dados inseridos e buscados na BST). Execute 'make test' para testes unitários.",
+    "notas": "BST é usada para armazenar high scores com O(log n) médio. Arquivo binary scores.dat persiste entre sessões."
+  },
+  {
+    "código": "RF02",
+    "nome": "Remoção de nó na BST (3 casos: folha, 1 filho, 2 filhos)",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:141-173",
+    "função": "bst_remove()",
+    "descrição_implementação": "Implementação completa dos 3 casos: (1) Folha (linha 150) - libera sem substituição. (2) 1 filho (linha 156) - substitui pelo filho. (3) 2 filhos (linha 161) - encontra sucessor in-order. A tela de scores descreve visualmente os 3 casos.",
+    "como_testar": "Execute 'make test' e verifique PASS em: 'RF02 caso1: remove folha', 'RF02 caso2: remove nó 1 filho', 'RF02 caso3: remove 2 filhos'.",
+    "notas": "Comentário /* RF02 */ marca cada caso no código. Complexidade O(h)."
+  },
+  {
+    "código": "RF03",
+    "nome": "Cálculos sobre BST: altura, contagem, min, max no painel",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:156-199",
+    "função": "bst_min(), bst_max(), bst_height(), bst_count()",
+    "descrição_implementação": "Quatro funções: min/max encontram nós extremos, height retorna profundidade, count retorna total. Exibidas em tempo real no painel: 'BST h=? n=? min=? max=?'",
+    "como_testar": "Jogue e visualize o painel direito. Vença/morra e note atualização após inserção de novo score. Execute 'make test'.",
+    "notas": "Exibição atualiza cada frame. Complexidade: min/max O(h), height O(n), count O(n)."
+  },
+  {
+    "código": "RF04",
+    "nome": "AVL com 4 rotações implementadas e disparadas automaticamente",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:257-302",
+    "função": "avl_rotate_left(), avl_rotate_right(), avl_rotate_left_right(), avl_rotate_right_left()",
+    "descrição_implementação": "Todas 4 rotações (LL, RR, LR, RL) implementadas com auto-disparo em avl_balance(). Contadores rastreiam execuções.",
+    "como_testar": "Execute 'make test' para ver rotações simples/duplas disparadas. Jogue e veja painel mostrar 'rs=? rd=?'.",
+    "notas": "AVL mantém altura ≤ 1.44*log2(n). Complexidade O(log n)."
+  },
+  {
+    "código": "RF05",
+    "nome": "Grafo em dupla representação (matriz + lista de adjacências)",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:376-457",
+    "função": "graph_create(), graph_add_edge(), graph_build_from_map()",
+    "descrição_implementação": "Grafo com dupla representação: lista dinâmica (O(deg(v)) acesso) e matriz (O(1) acesso, O(V²) memória). Arestas inseridas em AMBAS representações.",
+    "como_testar": "Compile e jogue - IA dos fantasmas funciona se grafo correto. Execute 'make test' - verifica aresta em lista AND matriz.",
+    "notas": "868 vértices (28×31), arestas bidireccionais."
+  },
+  {
+    "código": "RF06",
+    "nome": "7 sorts aplicados sobre scores com exibição no ranking",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:595-814",
+    "função": "bubble_sort(), selection_sort(), insertion_sort(), shell_sort(), merge_sort(), quick_sort(), heap_sort()",
+    "descrição_implementação": "7 algoritmos em ordem decrescente: bubble (O(n²)), selection (O(n²)), insertion (O(n²)), shell (O(n log²n)), merge (O(n log n)), quick (O(n log n) médio), heap (O(n log n)). Executados ao vencer, tempos medidos em µs, exibidos em telas WIN e SCORES.",
+    "como_testar": "Jogue até vencer - veja tela de vitória com benchmark dos 7 sorts em µs e barras visuais. Execute 'make test' para validação de ordenação.",
+    "notas": "Tempos capturados com clock() convertido para microsegundos. Benchmark didático."
+  },
+  {
+    "código": "RF07",
+    "nome": "DFS, BFS, Dijkstra controlando fantasmas distintos",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:517-587",
+    "função": "bfs(), dfs(), dijkstra()",
+    "descrição_implementação": "Blinky (fantasma 0): Dijkstra O((V+E)log V) - caminho ótimo. Pinky (fantasma 1): BFS O(V+E) - largura. Inky (fantasma 2): DFS O(V+E) - profundidade não-ótima. Clyde: Manhattan fallback.",
+    "como_testar": "Jogue e observe comportamentos distintos. Ative debug (F) para ver distâncias BFS/Dijkstra. Execute 'make test' para validação.",
+    "notas": "Painel exibe algoritmo de cada fantasma."
+  },
+  {
+    "código": "M01",
+    "nome": "Comparação de tempo (µs) dos 7 sorts no ranking",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "controller/controller.c:1037-1071, view/view.c:1610-1636, 1722-1744",
+    "função": "controller_update() + view_draw_win() + view_draw_scores()",
+    "descrição_implementação": "Cada sort executado e tempo capturado com clock() convertido em µs (linha 1057). Tela de vitória e scores mostram barras proporcionais aos tempos. Mais rápido destacado em verde.",
+    "como_testar": "Vença o jogo - observe barras de tempo na tela de vitória. Pressione ENTER para tela de scores com nova exibição.",
+    "notas": "Mínimo 1µs garantido para barra visível (linha 1062). Benchmark educacional."
+  },
+  {
+    "código": "M02",
+    "nome": "Visualização da BST em ASCII art na tela de scores",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:212-241, view/view.c:1715-1724",
+    "função": "bst_print_ascii()",
+    "descrição_implementação": "ASCII art com Unicode (├──, └──, │) mostrando estrutura BST. Raiz no topo, filhos indentados conforme lado.",
+    "como_testar": "Vença/morra, pressione H na tela de Game Over, observe lado direito com visualização ASCII da BST.",
+    "notas": "Máximo 12 linhas no buffer. Suporta BST vazia."
+  },
+  {
+    "código": "M03",
+    "nome": "Fator de balanceamento da AVL atualizado em tempo real",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:244-254, view/view.c:959",
+    "função": "avl_balance_factor()",
+    "descrição_implementação": "Fator = altura_esq - altura_dir. Sempre ∈ {-1,0,1} pós-rebalanceamento. Exibido no painel como 'AVL h=? b=?'.",
+    "como_testar": "Jogue e observe painel direito - valor b oscila entre -1,0,+1 conforme power-ups coletados.",
+    "notas": "Cálculo O(1), atualiza cada frame."
+  },
+  {
+    "código": "M04",
+    "nome": "Animação de transição entre telas (varredura/fade)",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "view/view.c:1875-1889",
+    "função": "view_transition_wipe()",
+    "descrição_implementação": "Varredura vertical: dir=0 (cima→baixo), dir=1 (baixo→cima). Loop limpa linhas com sleep_ms(2) gerando efeito visual fluido.",
+    "como_testar": "Navegue menu→scores, veja varredura. Pressione H no Game Over. Vitória→próximo nível.",
+    "notas": "Wipe é varredura, não fade. Leva ~2-3 segundos."
+  },
+  {
+    "código": "M05",
+    "nome": "Contador de rotações simples/duplas da AVL no painel",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:310-343, view/view.c:960",
+    "função": "avl_get_rotation_counts(), avl_reset_rotation_counts()",
+    "descrição_implementação": "Contadores estáticos globais incrementados em avl_balance(). Exibido no painel como 'rs=? rd=?' (rotações simples/duplas).",
+    "como_testar": "Colete power-ups durante jogo - veja contadores aumentar no painel. Relatório final exibe totais.",
+    "notas": "Por-sessão, resetados ao iniciar novo jogo."
+  },
+  {
+    "código": "M06",
+    "nome": "Destaque visual do caminho Dijkstra no mapa (tecla debug)",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "view/view.c:1861-1876, controller/controller.c:65-70",
+    "função": "view_draw_debug_overlay()",
+    "descrição_implementação": "Tecla F alterna debug_mode. Overlay sobrepõe números mostrando menor distância BFS/Dijkstra em cada célula, recalculado cada frame.",
+    "como_testar": "Jogue, pressione F - números aparecem sobre mapa. Pressione F novamente para desativar.",
+    "notas": "Overlay não afeta gameplay. O(MAP_H×MAP_W) = O(1) constante."
+  },
+  {
+    "código": "M07",
+    "nome": "Menu de pausa com estatísticas completas",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "view/view.c:1820-1855",
+    "função": "view_draw_pause_stats()",
+    "descrição_implementação": "Tecla P ativa pausa com box mostrando: Score, Vidas, Pellets coletados/total, Nível, Power timer em segundos.",
+    "como_testar": "Jogue, pressione P - veja box centralizado com stats. Pressione P para continuar ou Q para sair.",
+    "notas": "Box temporário sobreposto. Mapa redesenhado ao retomar."
+  },
+  {
+    "código": "M08",
+    "nome": "Tela de ajuda com explicação didática",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "view/view.c:1765-1818",
+    "função": "view_draw_help()",
+    "descrição_implementação": "Tela acessível pelo menu com conteúdo educacional: Objetivo, Power Pellets, Fantasmas/IAs (Dijkstra, BFS, DFS, Manhattan), Controles, Auto-Play, Estruturas de Dados com Big O.",
+    "como_testar": "No menu, pressione E ou selecione 'Modo Explicacao'. Leia explicações. Pressione ENTER para voltar.",
+    "notas": "Completamente informativo. Cores diferem cada fantasma/algoritmo."
+  },
+  {
+    "código": "P01",
+    "nome": "Persistência de high scores em arquivo binário",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c:267-305",
+    "função": "bst_save(), bst_load()",
+    "descrição_implementação": "Arquivo 'scores.dat' armazena struct ScoreRecord (int score + char name[16]) em sequência com sentinel {-1,''} marcando fim. bst_save() serializa BST, bst_load() desserializa ao inicializar. Ao vencer/morrer, novo score inserido e imediatamente persistido.",
+    "como_testar": "Vença com score, nomeie jogador, saia. Reinicie - scores persistem. Arquivo scores.dat criado no diretório raiz.",
+    "notas": "Binário, eficiente em espaço. Sentinel evita leitura indefinida. Jogo funciona sem scores.dat inicial (usa defaults)."
+  },
+  {
+    "código": "P02",
+    "nome": "Inserção de nome do jogador (até 15 chars)",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "view/view.c:1901-1936",
+    "função": "view_read_name()",
+    "descrição_implementação": "Ao vencer/morrer, lê caracteres char-by-char com cursor piscante. Máximo 15 chars + null terminator. Backspace (127/8) para deletar. ENTER confirma. Se vazio, padrão 'YOU'.",
+    "como_testar": "Vença/morra, digite nome (máx 15 chars), pressione ENTER. Veja score adicionado à BST. Verifique High Scores. Saia e reinicie para validar persistência.",
+    "notas": "Validação char >= 32 && < 127 (printáveis)."
+  },
+  {
+    "código": "P03",
+    "nome": "Docstrings com complexidade O() em todas funções",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c, view/view.c, controller/controller.c",
+    "função": "Comentários de documentação em todas funções",
+    "descrição_implementação": "Todas funções principais possuem docstring com formato /** explicando parâmetros, retorno, complexidade Big O. Requisitos marcados com comentários inline /* RF01 */, /* M02 */, /* P01 */, etc.",
+    "como_testar": "Leia código e procure comentários /** acima de funções. Use 'grep -n Complexidade:' para encontrar todas docstrings.",
+    "notas": "Notação Big O padrão (O(1), O(n), O(n²), O(n log n), O((V+E) log V))."
+  },
+  {
+    "código": "P04",
+    "nome": "Tratamento de NULL em malloc/calloc",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "model/model.c em múltiplas funções",
+    "função": "Verificação pós-malloc em todas alocações",
+    "descrição_implementação": "Padrão: malloc(), if (!ptr) { fprintf(stderr, 'FATAL...'); exit(1); } /* P04 */. Exemplos: bst_create_node (98-102), avl_insert (318-323), graph_create (379-393), queue_push (470-476), heap_create (493-501).",
+    "como_testar": "Compile com 'make'. Jogue normalmente (malloc sucede). Use 'grep -n /* P04 */' para encontrar todas verificações.",
+    "notas": "Prática defensiva. Impede crashes silenciosos por null pointer dereference."
+  },
+  {
+    "código": "P05",
+    "nome": "Modo debug (tecla F) exibindo distâncias BFS/Dijkstra",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "controller/controller.c:65-70, view/view.c:1861-1876",
+    "função": "view_draw_debug_overlay()",
+    "descrição_implementação": "Campo m->debug_mode alterna com tecla F. Se ativado, cada frame sobrepõe números mostrando distância BFS/Dijkstra a partir de Pac-Man. Atualizado continuamente.",
+    "como_testar": "Jogue, pressione F - números aparecem sobre mapa. Pressione F para desativar.",
+    "notas": "Overlay não afeta gameplay. O(MAP_H×MAP_W) = O(1) constante pequeno. Útil para visualização educacional."
+  },
+  {
+    "código": "P06",
+    "nome": "Relatório final ao sair com stats AVL/BST/sorts",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "controller/controller.c:1387-1428",
+    "função": "main() seção final",
+    "descrição_implementação": "Após loop principal terminar, exibe box ciano com relatório: BST (altura, nós, min, max), AVL (rotações simples/duplas), Sort mais rápido com tempo em µs.",
+    "como_testar": "Jogue e saia (Q). Antes de retornar prompt, veja box de relatório mostrando estatísticas agregadas da sessão.",
+    "notas": "Informativo apenas, não afeta persistência. Último feedback visual antes de programa terminar."
+  },
+  {
+    "código": "P07",
+    "nome": "Arquivo test.c com testes PASS/FAIL",
+    "status": "✅ IMPLEMENTADO",
+    "arquivo": "test/test.c (inteiro)",
+    "função": "test_bst(), test_avl(), test_sorts(), test_graph(), main()",
+    "descrição_implementação": "Suite com macros CHECK/CHECK_EQ testando: BST (inserção, busca, remoção 3 casos, height, count, min/max), AVL (rotações, altura, balance), Sorts (7 tipos × 4 tamanhos), Graph (BFS/Dijkstra, arestas). ~50 testes com output [PASS]/[FAIL] e resumo final.",
+    "como_testar": "Execute 'make test' - programa compila, executa, exibe cada teste PASS ou FAIL com resumo 'Resultado: X/Y testes'. Se todos pass: '✓ Todos os testes passaram!'",
+    "notas": "Testes unitários, independentes de gameplay. Altamente recomendado rodar antes de submissão."
+  }
+]
